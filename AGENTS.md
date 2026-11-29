@@ -66,7 +66,7 @@ acceptance procedures are in [DOCS.md](DOCS.md#operations-and-acceptance).
   On any rewrite, compare original behavior, conditions and exceptions with their new home; separate approved policy
   changes from wording changes; keep compatibility obligations.
 - Approved public-behavior changes update [DOCS.md](DOCS.md) (behavior contract, interfaces) in the same PR; the
-  Linear feature issue holds the change spec.
+  GitHub feature issue holds the change spec.
 - Preserve plugin ID `opencode-notify`, both v1 and v2 lifecycles, and protocol v1 compatibility (including payloads
   without source identity).
 - Never log or package secrets; credentials are per-window and never written to a global file.
@@ -103,28 +103,24 @@ acceptance procedures are in [DOCS.md](DOCS.md#operations-and-acceptance).
 
 ## Delivery
 
-- Issues, plans and acceptance criteria live in Linear: team `SIP`, project `opencode-notify`. Search before creating.
-  Labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, plus one category `Bug`,
-  `Feature` or `Improvement`; readiness never overrides a blocker.
+- Issues, plans and acceptance criteria live in GitHub Issues in `BuckanovNikita/opencode-notify`. Search open and closed issues before creating. Apply exactly one open `stage: ...` label.
+  Triage roles map to stage labels: `needs-triage` → `stage: Triage`, `needs-info` → `stage: Backlog`, `ready-for-agent` → `stage: Todo`, and `ready-for-human` → `stage: Triage` plus the `ready-for-human` label. `wontfix` closes as not planned with the `wontfix` label. Use one category label (`bug` or `enhancement`); readiness never overrides a blocker.
 - One task branch and one GitHub PR against `main` (`BuckanovNikita/opencode-notify`) per cohesive change; name the
-  `SIP-NN` id in branch and PR title. Agents push task branches and open PRs; humans merge. Never push `main` and
+  GitHub issue number in branch and PR title. Agents push task branches and open PRs; humans merge. Never push `main` and
   never merge into it locally (release tag push keeps its own authorization).
-- The repo is public, Linear is private: cite issues only as `SIP-NN`; never paste Linear URLs or issue text into
-  GitHub or committed files. Put the PR link in the Linear issue.
-- `npm run check` passes before a PR is marked ready; CI also runs on PRs. Move issues In Progress → In Review →
-  Done (Done only after merge to `main` and acceptance met); record checks actually run in the issue.
+- The repo and its issues are public. Review formerly private Linear material before posting it. Imported issues retain `SIP-NN` for historical search. Put the PR link in the GitHub issue.
+- `npm run check` passes before a PR is marked ready; CI also runs on PRs. Move labels `stage: In Progress` → `stage: In Review`, then close as completed
+  (only after merge to `main` and acceptance met); record checks actually run in the issue.
 - Changes to behavior, interfaces, dependencies, security or operational policy get a fresh independent review
   (not by the author) after integrated verification and before the PR is marked ready; the human merge is separate.
-- Several cohesive tickets may share one PR; list every included `SIP-NN` in the PR description and link issue and PR
+- Several cohesive tickets may share one PR; list every included GitHub issue in the PR description; use `Closes #123` when the PR completes a local issue and link issue and PR
   in both directions. A draft PR may hold incomplete work.
 - Start dependent work only once its prerequisite is verified on the branch used as its base; the dependency still
-  orders the merges. Blocking uses Linear's blocked-by relation; a feature is a parent issue (holding the change
+  orders the merges. Blocking uses GitHub blocked-by links where available, or qualified issue URLs; a feature is a parent issue (holding the change
   spec) with ticket sub-issues.
-- Finding an issue In Review with a merged PR: check its acceptance criteria and move it to Done. Work that changes no
-  files completes on its recorded acceptance outcome. Confirm a GitHub check, branch protection or Linear automation
-  exists before relying on it.
-- One readiness and one category label at a time; use the existing labels, never create lowercase duplicates;
-  `wontfix` also sets the lifecycle state to Canceled.
+- Finding an issue with `stage: In Review` and a merged PR: check its acceptance criteria and close it as completed. Work that changes no
+  files completes on its recorded acceptance outcome. Confirm a GitHub check or branch protection exists before relying on it.
+- Use one stage label and one category label at a time; remove `ready-for-human` when the role changes.
 
 ## Pitfalls
 
