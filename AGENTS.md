@@ -103,9 +103,9 @@ versions under test and [DOCS.md](DOCS.md#operations-and-acceptance) for platfor
 
 ## Delivery
 
-- Issues, plans and acceptance criteria live in GitHub Issues in `BuckanovNikita/opencode-notify`. Search open and closed issues before creating. Apply exactly one open `stage: ...` label.
+- Issues, plans and acceptance criteria live in GitHub Issues in `sv-vibe/opencode-notify`. Search open and closed issues before creating. Apply exactly one open `stage: ...` label.
   Triage roles map to stage labels: `needs-triage` → `stage: Triage`, `needs-info` → `stage: Backlog`, `ready-for-agent` → `stage: Todo`, and `ready-for-human` → `stage: Triage` plus the `ready-for-human` label. `wontfix` closes as not planned with the `wontfix` label. Use one category label (`bug` or `enhancement`); readiness never overrides a blocker.
-- One task branch and one GitHub PR against `main` (`BuckanovNikita/opencode-notify`) per cohesive change; name the
+- One task branch and one GitHub PR against `main` (`sv-vibe/opencode-notify`) per cohesive change; name the
   GitHub issue number in branch and PR title. Agents push task branches and open PRs; humans merge. Never push `main` and
   never merge into it locally (release tag push keeps its own authorization).
 - The repo and its issues are public. Review formerly private Linear material before posting it. Imported issues retain `SIP-NN` for historical search. Put the PR link in the GitHub issue.
