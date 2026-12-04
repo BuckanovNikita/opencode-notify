@@ -5,7 +5,7 @@
 В доверенном окне расширение автоматически установит комплектный **OpenCode Notify
 Router** на хост рабочей области: SSH, WSL, Dev Containers, Remote Tunnels или локально.
 
-Оба VSIX доступны в артефактах [GitHub Actions](https://github.com/BuckanovNikita/opencode-notify/actions)
+Оба VSIX доступны в артефактах [GitHub Actions](https://github.com/sv-vibe/opencode-notify/actions)
 для соответствующего тега; локальная сборка — `npm run package`.
 Router автоматически устанавливает отсутствующий плагин OpenCode v1/v2.
 Выполните **OpenCode Notify: Test Connection** и откройте новый терминал OpenCode.
@@ -28,4 +28,4 @@ Marketplace не нужен. После обновления может потр
 На Linux нужен локальный `notify-send`. На Apple Silicon комплектному помощнику
 нужна Rosetta. ОС может скрывать уведомления в режиме «Не беспокоить».
 
-Полная [инструкция](https://github.com/BuckanovNikita/opencode-notify#readme).
+Полная [инструкция](https://github.com/sv-vibe/opencode-notify#readme).

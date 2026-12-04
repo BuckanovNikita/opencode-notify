@@ -18,7 +18,7 @@ WSL, Dev Containers или Remote Tunnels. Уведомления появляю
 ## Установка из VSIX
 
 Скачайте `opencode-notify-0.4.1.vsix` из артефактов успешного
-[GitHub Actions](https://github.com/BuckanovNikita/opencode-notify/actions)
+[GitHub Actions](https://github.com/sv-vibe/opencode-notify/actions)
 для тега `v0.4.1` либо соберите через `npm run package`. Установите через **Extensions: Install from VSIX...** на локальном компьютере
 (раздел **Local — Installed**).
 

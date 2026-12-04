@@ -9,7 +9,7 @@
 учитывая `XDG_CONFIG_HOME`. Отличающийся существующий файл не перезаписывается.
 Отключение: `opencodeNotify.autoInstallPlugin: false` в настройках хоста.
 
-Оба VSIX доступны в артефактах [GitHub Actions](https://github.com/BuckanovNikita/opencode-notify/actions)
+Оба VSIX доступны в артефактах [GitHub Actions](https://github.com/sv-vibe/opencode-notify/actions)
 для соответствующего тега; локальная сборка — `npm run package`.
 
 Команды:
@@ -26,4 +26,4 @@ Router связывает его с терминалом по цепочке р�
 Для собственных скриптов: `opencode-notify "Готово"`.
 Соединение VS Code должно оставаться открытым. OpenCode v2 не поддерживается.
 
-Полная [инструкция](https://github.com/BuckanovNikita/opencode-notify#readme).
+Полная [инструкция](https://github.com/sv-vibe/opencode-notify#readme).
