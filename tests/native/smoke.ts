@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { mkdtemp, mkdir, copyFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -11,6 +11,22 @@ import type { Notification, SourceRegistration } from "../../packages/protocol/s
 const versions = process.argv.slice(2);
 for (const version of versions.length > 0 ? versions : ["1.18.29", "1.19.5", "2.2.5"]) {
   await runSmoke(version);
+}
+
+async function stopServer(child: ChildProcess | undefined): Promise<void> {
+  if (!child?.pid) return;
+  const running = child.exitCode === null && child.signalCode === null;
+  if (process.platform === "win32") {
+    if (running) child.kill();
+  } else {
+    // npm may exit while its OpenCode process is still running in the group.
+    try {
+      process.kill(-child.pid, "SIGKILL");
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "ESRCH")) throw error;
+    }
+  }
+  if (running) await once(child, "exit");
 }
 
 async function runSmoke(version: string): Promise<void> {
@@ -74,7 +90,7 @@ async function runSmoke(version: string): Promise<void> {
   await once(model, "listening");
   const address = model.address();
   assert.ok(address && typeof address !== "string");
-  let child: ReturnType<typeof spawn> | undefined;
+  let child: ChildProcess | undefined;
   try {
     const config = join(task, "config", "opencode");
     const workspace = join(task, "workspace");
@@ -145,6 +161,31 @@ async function runSmoke(version: string): Promise<void> {
         "NO_PROXY",
       ].flatMap((key) => (process.env[key] === undefined ? [] : [[key, process.env[key]]])),
     );
+    if (!v2) {
+      // V1 waits for its embedded npm installer before loading local plugins.
+      // Seed the isolated config so a stalled install cannot block session bootstrap.
+      execFileSync(
+        "npm",
+        [
+          "install",
+          "--prefix",
+          config,
+          "--global=false",
+          "--package-lock=true",
+          "--save=true",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          `@opencode-ai/plugin@${version}`,
+        ],
+        {
+          cwd: config,
+          env: inherited,
+          stdio: "inherit",
+          timeout: 60_000,
+        },
+      );
+    }
     await writeFile(join(task, "models.json"), "{}");
     const env = {
       ...inherited,
@@ -256,11 +297,7 @@ async function runSmoke(version: string): Promise<void> {
       `Real OpenCode ${packageName}@${version} server smoke passed: local provider -> native session events -> bundled plugin -> authenticated HTTP notification.`,
     );
   } finally {
-    if (child?.pid && child.exitCode === null && child.signalCode === null) {
-      if (process.platform !== "win32") process.kill(-child.pid, "SIGTERM");
-      else child.kill();
-      await once(child, "exit");
-    }
+    await stopServer(child);
     await router.close();
     model.closeAllConnections();
     await new Promise<void>((resolve) => {

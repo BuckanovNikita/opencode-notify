@@ -273,10 +273,10 @@ const fs=require('node:fs');
   await command("window-A", { id: "prepare-a", kind: "prepare" });
   await command("window-B", { id: "prepare-b", kind: "prepare" });
   await b.send("Page.bringToFront");
-  await until(
-    async () => (await state("window-B"))?.focused && !(await state("window-A"))?.focused,
-    "window B focused",
-  );
+  await until(async () => {
+    const [origin, peer] = await Promise.all([state("window-A"), state("window-B")]);
+    return peer?.focused && origin?.focused === false && origin.terminalActive === false;
+  }, "window B focused and origin terminal A inactive");
   if (namedProfiles) {
     const first = await state("window-A");
     const second = await state("window-B");
@@ -330,15 +330,20 @@ const fs=require('node:fs');
     if (consentOpened) break;
     await pause(100);
   }
-  const terminalSelected = await until(
-    async () => (await state("window-A"))?.terminalActive,
-    "action selects exact origin terminal",
+  let originState;
+  let peerState;
+  const activated = await until(
+    async () => {
+      // On the URI path, VS Code handles the URI before requesting window focus.
+      [originState, peerState] = await Promise.all([state("window-A"), state("window-B")]);
+      return originState?.terminalActive && originState.focused && peerState?.focused === false;
+    },
+    "action foregrounds A and selects the exact origin terminal",
     20000,
   ).catch((error) => {
-    console.error(`ACCEPTANCE GAP: ${error.message}; origin state available in retained smoke directory`);
+    console.error(`ACCEPTANCE GAP: ${error.message}`);
     return false;
   });
-  const originState = await state("window-A");
   await writeFile(
     join(task, "evidence.json"),
     JSON.stringify(
@@ -352,9 +357,9 @@ const fs=require('node:fs');
         focusedAlertWindow: "window-B",
         appAlerts: { A: 0, B: 1 },
         clicked: true,
-        exactOriginTerminal: Boolean(terminalSelected),
+        exactOriginTerminal: Boolean(originState?.terminalActive),
         originState,
-        peerState: await state("window-B"),
+        peerState,
         activationDialogMarkup: await a.evaluate(
           "(document.querySelector('.monaco-dialog-box')?.outerHTML||'').replace(/[a-f0-9]{8}-[a-f0-9-]{27,}/g,'[target]').slice(0,12000)",
         ),
@@ -374,10 +379,7 @@ const fs=require('node:fs');
       2,
     ),
   );
-  if (!terminalSelected || !originState?.focused)
-    throw new Error(
-      `Origin activation acceptance gap: ${JSON.stringify(originState)}. Headless URI consent/foreground may require desktop acceptance.`,
-    );
+  assert.ok(activated, `Origin activation acceptance gap: ${JSON.stringify({ originState, peerState })}`);
   console.log(
     `Multiwindow VS Code ${actualVersion}: two peers; focused B receives one alert; action foregrounds A and selects its exact npm/node terminal.`,
   );
