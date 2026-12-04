@@ -45,8 +45,8 @@ xvfb-run -a npm run test:extension    # downloads VS Code; omit xvfb-run on a de
 xvfb-run -a npm run test:multiwindow
 ```
 
-Set `VSCODE_TEST_VERSION` to test another VS Code version (CI matrix: 1.90.0 and 1.143.1). Platform and manual
-acceptance procedures are in [DOCS.md](DOCS.md#operations-and-acceptance).
+Set `VSCODE_TEST_VERSION` to test a specific VS Code version. See the [CI matrix](.github/workflows/ci.yml) for the
+versions under test and [DOCS.md](DOCS.md#operations-and-acceptance) for platform and manual acceptance procedures.
 
 ## Architecture boundaries
 
