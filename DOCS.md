@@ -136,9 +136,9 @@ estimates tolerate clock precision; observed terminal identities must match exac
 Windows native: bundled SnoreToast run directly with an extension-owned named pipe. Extension disposal closes
 listeners, helpers and targets.
 
-Version bounds: Node >=22 (dev), bundles target Node 20; VS Code >=1.90.0; OpenCode pinned in native tests
-`opencode-ai@1.18.29`, `opencode-ai@1.19.5`, `@opencode/cli@2.2.5`; `node-notifier` 10.0.1 with `uuid` 11.1.1 override
-(CommonJS `v4` API compatible, bounds-check fixes).
+Development requires Node >=22. Extension bundles target Node 20 and support VS Code >=1.90.0. The
+[native smoke test](tests/native/smoke.ts) pins both OpenCode majors, including the minimum supported v1 release.
+The `node-notifier` 10.0.1 pin uses a `uuid` 11.1.1 override for CommonJS `v4` API compatibility and bounds-check fixes.
 
 Delivery limits: OS focus, permissions and Do Not Disturb can suppress alerts. Linux needs a notification service
 and `notify-send`; the bundled macOS helper needs Rosetta on Apple Silicon.

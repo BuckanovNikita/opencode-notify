@@ -9,7 +9,7 @@ import { startRouter } from "../../packages/router/src/server.js";
 import type { Notification, SourceRegistration } from "../../packages/protocol/src/index.js";
 
 const versions = process.argv.slice(2);
-for (const version of versions.length > 0 ? versions : ["1.18.29", "1.19.5", "2.2.5"]) {
+for (const version of versions.length > 0 ? versions : ["1.18.29", "1.19.6", "2.4.4"]) {
   await runSmoke(version);
 }
 
